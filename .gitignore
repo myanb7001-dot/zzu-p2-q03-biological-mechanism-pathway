@@ -1,0 +1,14 @@
+outputs/
+results/
+work/
+*.log
+traceback.txt
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.tmp/
+*.tmp
