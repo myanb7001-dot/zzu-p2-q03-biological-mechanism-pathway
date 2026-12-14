@@ -300,7 +300,8 @@ def esc(value) -> str:
     return html.escape(str(value), quote=True)
 
 
-PALETTE = ("#334155", "#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#0f172a")
+PALETTE = ("#334155", "#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#0f172a",
+           "#0891b2", "#c026d3", "#9333ea", "#64748b")
 
 
 def _marker_id(color: str) -> str:
@@ -325,9 +326,9 @@ def svg_layer(layer_id: str, label: str, body: str, source: str = "", extra: str
     return '<g id="%s" data-layer="%s"%s %s>%s</g>\n' % (esc(layer_id), esc(label), src, extra, body)
 
 
-def svg_rect(x, y, w, h, fill="#ffffff", stroke="#334155", rx=8, extra="") -> str:
+def svg_rect(x, y, w, h, fill="#ffffff", stroke="#334155", rx=8, extra="", stroke_width=1.6) -> str:
     return ('<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" stroke="%s" '
-            'stroke-width="1.6" %s/>\n' % (x, y, w, h, rx, fill, stroke, extra))
+            'stroke-width="%s" %s/>\n' % (x, y, w, h, rx, fill, stroke, stroke_width, extra))
 
 
 def svg_text(x, y, value, size=16, anchor="middle", fill="#0f172a", weight="normal", extra="") -> str:
@@ -336,11 +337,11 @@ def svg_text(x, y, value, size=16, anchor="middle", fill="#0f172a", weight="norm
             % (x, y, size, anchor, fill, weight, extra, esc(value)))
 
 
-def svg_line(x1, y1, x2, y2, arrow=False, stroke="#334155", dash="", extra="") -> str:
+def svg_line(x1, y1, x2, y2, arrow=False, stroke="#334155", dash="", extra="", stroke_width=1.8) -> str:
     marker = ' marker-end="url(#%s)"' % _marker_id(stroke) if arrow else ""
     d = ' stroke-dasharray="%s"' % dash if dash else ""
-    return ('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.8"%s%s %s/>\n'
-            % (x1, y1, x2, y2, stroke, marker, d, extra))
+    return ('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s %s/>\n'
+            % (x1, y1, x2, y2, stroke, stroke_width, marker, d, extra))
 
 
 def visual_units(text: str) -> float:

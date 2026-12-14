@@ -45,4 +45,3 @@ python src/reproduce.py --input /input --work /app/work --output /app/output
 ## 页面
 
 - 仓库：https://github.com/myanb7001-dot/zzu-p2-q03-biological-mechanism-pathway
-- 本 Skill 在仓库内的位置：https://github.com/myanb7001-dot/zzu-p2-q03-biological-mechanism-pathway（仓库根）
